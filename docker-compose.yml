@@ -1,0 +1,44 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: edusphere-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: edusphere
+      POSTGRES_PASSWORD: edusphere_local_dev
+      POSTGRES_DB: edusphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - edusphere_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edusphere -d edusphere"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: edusphere-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - edusphere_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  analytics:
+    build:
+      context: ./services/analytics
+    container_name: edusphere-analytics
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+volumes:
+  edusphere_postgres_data:
+  edusphere_redis_data:
