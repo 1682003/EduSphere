@@ -1,4 +1,4 @@
-﻿services:
+services:
   postgres:
     image: postgres:16-alpine
     container_name: edusphere-postgres
@@ -37,7 +37,7 @@
     container_name: edusphere-analytics
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "18000:8000"
     depends_on:
       postgres:
         condition: service_healthy
