@@ -1,0 +1,24 @@
+PASS: Docker service: web
+PASS: Docker service: api
+PASS: Docker service: analytics
+PASS: Docker service: postgres
+PASS: Docker service: redis
+PASS: Frontend: HTTP 200
+PASS: Admin page: HTTP 200
+PASS: Instructor page: HTTP 200
+PASS: API health: HTTP 200
+PASS: Analytics health: HTTP 200
+PASS: Public courses: HTTP 200
+PASS: Anonymous access rejected: /api/v1/admin/overview
+PASS: Anonymous access rejected: /api/v1/admin/users
+PASS: Anonymous access rejected: /api/v1/admin/courses
+PASS: API test suite
+PASS: Analytics test suite
+PASS: File exists: README.md
+PASS: File exists: docs/architecture.md
+PASS: File exists: docs/openapi.yaml
+PASS: File exists: postman/EduSphere.postman_collection.json
+PASS: File exists: .github/workflows/ci.yml
+PASS: Postman collection JSON
+Passed: 22
+Failed: 0

@@ -10,3 +10,38 @@ __pycache__/
 .venv/
 *.pyc
 .DS_Store
+
+# Local development and generated files
+**/node_modules/
+**/.next/
+**/dist/
+**/coverage/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs, archives, backups and temporary files
+*.log
+*.zip
+*.tmp
+*.bak
+*.backup
+*.old
+
+# Local reports and generated artifacts
+lint-report*.json
+lint-stderr.txt
+build-verification.log
+test-verification.log
+terminal-history.txt
+implementation-context.txt
+
+# OS files
+.DS_Store
+Thumbs.db

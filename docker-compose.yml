@@ -42,6 +42,42 @@ services:
       postgres:
         condition: service_healthy
 
+
+  api:
+    profiles: ["fullstack"]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: edusphere-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4100
+      DATABASE_URL: postgresql://edusphere:edusphere_local_dev@postgres:5432/edusphere?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      WEB_ORIGIN: http://localhost:3101
+    ports:
+      - "4101:4100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    profiles: ["fullstack"]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4101
+    container_name: edusphere-web
+    restart: unless-stopped
+    ports:
+      - "3101:3100"
+    depends_on:
+      - api
 volumes:
   edusphere_postgres_data:
   edusphere_redis_data:
