@@ -8,28 +8,28 @@
       POSTGRES_PASSWORD: edusphere_local_dev
       POSTGRES_DB: edusphere
     ports:
-      - "5432:5432"
+      - "15432:5432"
     volumes:
       - edusphere_postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U edusphere -d edusphere"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 15
 
   redis:
     image: redis:7-alpine
     container_name: edusphere-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "16379:6379"
     volumes:
       - edusphere_redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 15
 
   analytics:
     build:
@@ -38,6 +38,9 @@
     restart: unless-stopped
     ports:
       - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   edusphere_postgres_data:
