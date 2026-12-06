@@ -1,4 +1,4 @@
-import { Router, Response } from "express";
+﻿import { Router, Response } from "express";
 import { z } from "zod";
 import { AttemptStatus, CourseStatus, UserRole } from "@prisma/client";
 import { prisma } from "../services/prisma";
@@ -329,10 +329,18 @@ router.post(
       Date.now() > attempt.startedAt.getTime() +
         attempt.assessment.timeLimitMins * 60_000
     ) {
-      await prisma.attempt.update({
-        where: { id: attemptId },
-        data: { status: AttemptStatus.EXPIRED, submittedAt: new Date() }
+      await prisma.attempt.updateMany({
+        where: {
+          id: attemptId,
+          userId: req.user!.id,
+          status: AttemptStatus.IN_PROGRESS
+        },
+        data: {
+          status: AttemptStatus.EXPIRED,
+          submittedAt: new Date()
+        }
       });
+
       return res.status(409).json({ error: "Assessment time limit exceeded" });
     }
 
@@ -459,3 +467,4 @@ router.get(
 );
 
 export default router;
+

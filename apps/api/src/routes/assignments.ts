@@ -181,15 +181,32 @@ router.post(
       });
     }
 
-    const submission = await prisma.assignmentSubmission.create({
-      data: {
-        assignmentId,
-        userId: req.user!.id,
-        content: parsed.data.content,
-        fileUrl: parsed.data.fileUrl ?? null,
-        status: SubmissionStatus.SUBMITTED
+    let submission;
+
+    try {
+      submission = await prisma.assignmentSubmission.create({
+        data: {
+          assignmentId,
+          userId: req.user!.id,
+          content: parsed.data.content,
+          fileUrl: parsed.data.fileUrl ?? null,
+          status: SubmissionStatus.SUBMITTED
+        }
+      });
+    } catch (error) {
+      if (
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "P2002"
+      ) {
+        return res.status(409).json({
+          error: "A submission already exists for this assignment"
+        });
       }
-    });
+
+      throw error;
+    }
 
     return res.status(201).json({
       message: "Assignment submitted successfully",
@@ -232,7 +249,7 @@ router.get(
 router.patch(
   "/submissions/:submissionId/grade",
   authenticate,
-  authorize(UserRole.INSTRUCTOR, UserRole.ASSESSOR, UserRole.ADMIN),
+  authorize(UserRole.INSTRUCTOR, UserRole.COURSE_AUTHOR, UserRole.ADMIN),
   async (req: AuthRequest, res: Response) => {
     const submissionId = String(req.params.submissionId);
 
@@ -362,3 +379,4 @@ router.patch(
 );
 
 export default router;
+
